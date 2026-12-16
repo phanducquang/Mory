@@ -1,0 +1,225 @@
+/* Hallmark stamp: see src/styles/base.css. */
+/* Timeline (Hành trình): toolbar, groups, entries and suggestions. */
+.timeline-toolbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-block: var(--space-xl) var(--space-lg);
+}
+.timeline-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-surface);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  color: var(--color-muted);
+  border-color: var(--color-control);
+  flex: 1 1 200px;
+  min-width: 0;
+  border-radius: var(--radius-control);
+}
+.timeline-search input {
+  border: 0;
+  min-height: var(--control-height);
+  width: 100%;
+  min-width: 0;
+  color: var(--color-ink);
+  font-size: var(--text-input);
+}
+.timeline-search input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+.timeline-options {
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  font-size: var(--text-small);
+  gap: var(--space-md);
+}
+.timeline-options > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.timeline-group {
+  margin: 0 0 35px;
+  max-width: 850px;
+}
+.timeline-group > h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  font-size: var(--text-section);
+}
+.timeline-group > h2::before {
+  content: "";
+  flex: none;
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: var(--color-neutral-soft);
+}
+.timeline-list {
+  margin-left: 3px;
+  border-left: 1px solid var(--color-rule-soft);
+  padding-left: 27px;
+}
+.timeline-entry {
+  position: relative;
+  margin-bottom: 25px;
+}
+.timeline-node {
+  position: absolute;
+  left: -44px;
+  top: 38px;
+  border: 5px solid var(--background);
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.timeline-entry-date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: var(--text-caption);
+}
+.timeline-entry-content {
+  border: 1px solid var(--line);
+  padding: var(--space-lg);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+.timeline-entry-content .section-heading {
+  margin-bottom: 1px;
+}
+.timeline-entry-content h3 {
+  margin: 1px 0 8px;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.timeline-entry-content p {
+  white-space: pre-wrap;
+  font-size: var(--text-body);
+  line-height: 1.8;
+}
+.timeline-photos {
+  display: flex;
+  gap: 10px;
+  margin: 17px 0 12px;
+  overflow: hidden;
+}
+.timeline-photos img {
+  object-fit: cover;
+  border-radius: 8px;
+}
+.timeline-photos img:only-child {
+  max-width: 100%;
+  height: 250px;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.timeline-entry-content > .text-link {
+  margin-top: 14px;
+}
+@media (max-width: 1050px) {
+  .timeline-toolbar {
+    flex-direction: column;
+  }
+  .timeline-search {
+    width: 100%;
+  }
+  .timeline-photos img:only-child {
+    height: 260px;
+  }
+}
+@media (max-width: 767px) {
+  .timeline-photos img:only-child {
+    height: 240px;
+  }
+}
+@media (max-width: 520px) {
+  .timeline-search {
+    padding: 11px 12px;
+  }
+  .timeline-options {
+    align-items: flex-start;
+  }
+  .timeline-node {
+    left: -37px;
+    width: 31px;
+    height: 31px;
+    top: 36px;
+  }
+  .timeline-photos img:only-child {
+    height: 185px;
+  }
+}
+.suggestion-entry .timeline-entry-content {
+  border-style: dashed;
+  border-color: var(--color-rule);
+  background: var(--color-paper);
+}
+.suggestion-entry .section-heading {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.app-shell .timeline-options,
+.app-shell .timeline-entry-date {
+  color: var(--color-muted);
+}
+.timeline-options select {
+  min-height: var(--control-height);
+  color: var(--color-muted);
+  max-width: 100%;
+  padding-inline: var(--space-xs);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-control);
+  font-size: var(--text-label);
+  background: var(--color-surface);
+}
+.timeline-search {
+  padding-block: 0;
+}
+.timeline-options .text-link {
+  min-height: var(--control-height);
+}
+.timeline-search:focus-within {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.timeline-search input:focus-visible {
+  outline: 0;
+}
+@media (max-width: 767px) {
+  .timeline-search {
+    flex-basis: 100%;
+  }
+  .timeline-options > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .timeline-entry-content {
+    padding: var(--space-md);
+  }
+  .timeline-list {
+    padding-left: var(--space-lg);
+  }
+  .timeline-entry-content p {
+    font-size: var(--text-label);
+  }
+}

@@ -1,0 +1,141 @@
+/* Hallmark stamp: see src/styles/base.css. */
+/* Settings, family and account pages. */
+.settings-card {
+  border: 1px solid var(--line);
+  background-color: var(--color-surface);
+  padding: var(--space-lg);
+  border-color: var(--color-rule);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  margin-bottom: var(--space-lg);
+}
+.settings-card .form-field {
+  margin-bottom: 17px;
+}
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.settings-actions > [role="alert"] {
+  flex-basis: 100%;
+}
+.audit-list {
+  padding-left: 20px;
+}
+.audit-list li {
+  margin-bottom: 14px;
+}
+.settings-card > p {
+  font-size: var(--text-body);
+  line-height: 1.7;
+  max-width: 70ch;
+  margin-bottom: var(--space-lg);
+  overflow-wrap: anywhere;
+}
+.family-preview p {
+  color: var(--color-muted);
+  font-size: var(--text-body);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.family-preview h2 {
+  font-size: var(--text-section);
+}
+.family-section,
+.family-preview {
+  border-top: var(--rule-width) solid var(--color-rule);
+  padding-top: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+.family-member-list,
+.family-invitation-list {
+  padding: 0;
+  margin: var(--space-md) 0;
+  list-style: none;
+}
+.family-member-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-block: var(--space-md);
+  border-bottom: var(--rule-width) solid var(--color-rule);
+}
+.family-invitation-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-block: var(--space-md);
+  border-bottom: var(--rule-width) solid var(--color-rule);
+  justify-content: space-between;
+}
+.family-member-list > li > div {
+  flex: 1;
+  min-width: 0;
+  flex-basis: 180px;
+}
+.family-member-list strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.family-member-list span {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--color-muted);
+  font-size: var(--text-label);
+}
+.family-invitation-list span {
+  color: var(--color-muted);
+  font-size: var(--text-label);
+}
+.family-member-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.family-invite-result,
+.family-preview > .button {
+  margin-top: var(--space-md);
+}
+.signout-error {
+  margin-top: var(--space-xs);
+}
+@media (max-width: 639px) {
+  .family-member-controls,
+  .family-member-controls > :not(.sr-only),
+  .family-preview > .button {
+    width: 100%;
+  }
+}
+.settings-layout {
+  max-width: 960px;
+}
+.settings-card h2 {
+  font-size: var(--text-section);
+  margin-bottom: var(--space-md);
+  line-height: 1.5;
+}
+.settings-feature-icon {
+  color: var(--color-accent-strong);
+  margin-bottom: var(--space-md);
+}
+.family-member-controls .form-select {
+  width: auto;
+}
+@media (max-width: 767px) {
+  .settings-card {
+    padding: var(--space-lg);
+  }
+  .settings-actions > .button {
+    width: 100%;
+  }
+}
+@media (max-width: 359px) {
+  .settings-card {
+    padding: var(--space-md);
+  }
+}
