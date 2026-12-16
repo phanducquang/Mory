@@ -66,7 +66,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           mory<span className="brand-dot">.</span>
         </Link>
         <p className="brand-tagline">Mỗi kỷ niệm, một câu chuyện.</p>
-        <div className="family-label">KHÔNG GIAN GIA ĐÌNH</div>
+        <div className="family-label">Không gian gia đình</div>
         <div className="child-switcher">
           <div className="child-avatar">
             {child.avatar ? (
@@ -172,10 +172,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             </span>
           </div>
           <div className="topbar-right">
-            <span className="private-label">
-              <span />
-              Riêng tư & yêu thương
-            </span>
             <div className="notification-wrap" ref={notificationPanel}>
               <button
                 className="icon-button"
@@ -225,7 +221,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Sprout size={16} />
             <span>Để mai này, mình cùng kể lại.</span>
             <span className="demo-tag">
-              {mode === "server" ? "Không gian gia đình · Đã đăng nhập" : "Bản trải nghiệm · Lưu trên trình duyệt"}
+              {mode === "server" ? "Không gian gia đình, đã đăng nhập" : "Bản trải nghiệm, lưu trên trình duyệt"}
             </span>
           </footer>
         </main>
