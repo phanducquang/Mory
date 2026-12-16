@@ -1,5 +1,5 @@
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V4 */
-/* Mory UI review: existing warm paper, purple brand, local Vietnamese font stack. */
+/* Design tokens. The Hallmark check stamp for this stylesheet set is at the top of src/app/globals.css. */
+/* Mory: warm paper, purple brand, local Vietnamese font stack. */
 :root {
   --color-paper: oklch(98.205% 0.00411 91.446);
   --color-surface: oklch(99.751% 0.0017 67.803);
@@ -15,8 +15,21 @@
   --color-danger-surface: oklch(96.098% 0.01329 28.866);
   --color-success: oklch(45.749% 0.06379 138.68);
   --color-focus: oklch(23% 0.025 300);
+  /* Quiet supporting colours, derived from the clusters of one-off values they replace. */
+  --color-paper-deep: oklch(95.6% 0.008 80);
+  --color-rule-soft: oklch(92.86% 0.0191 308.89);
+  --color-accent-soft: oklch(67.83% 0.0683 306.84);
+  --color-neutral-soft: oklch(75.16% 0.0271 309.17);
+  --color-rose-soft: oklch(94.37% 0.0144 28.02);
+  --color-sage-soft: oklch(94.78% 0.0147 132.48);
+  --color-peach-soft: oklch(95.39% 0.0221 63.21);
+  --color-sand-soft: oklch(92.85% 0.0115 80.33);
+  --color-sage: oklch(69.76% 0.0443 125.1);
+  --color-clay: oklch(61.24% 0.0636 42.67);
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "Helvetica Neue", sans-serif;
   --font-display: var(--font-body);
+  --font-brand: Arial, "Helvetica Neue", sans-serif;
+  --font-note: Georgia, serif;
   --space-2xs: 0.25rem;
   --space-xs: 0.5rem;
   --space-sm: 0.75rem;

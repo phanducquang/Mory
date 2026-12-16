@@ -1,0 +1,124 @@
+/* Hallmark stamp: see src/styles/base.css. */
+/* Sign-in, password and verification pages. */
+.auth-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg) var(--space-md);
+  background: var(--color-paper);
+  padding-block: var(--space-2xl);
+}
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  border: 1px solid var(--color-sand-soft);
+  background-color: var(--color-surface);
+  border-color: var(--color-rule);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.auth-card h1 {
+  line-height: 1.25;
+  font-size: var(--text-page);
+  margin: var(--space-xl) 0 var(--space-md);
+  letter-spacing: -0.04em;
+}
+.auth-card > p {
+  margin-bottom: var(--space-lg);
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+.auth-card .form-stack {
+  margin: var(--space-lg) 0;
+  gap: var(--space-md);
+}
+.auth-card a:not(.brand):not(.button) {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.auth-card .form-stack > .button {
+  width: 100%;
+}
+.account-card {
+  max-width: 640px;
+}
+.account-card > .settings-card {
+  padding: var(--space-lg) 0;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  background: transparent;
+}
+.account-back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  font-size: var(--text-body);
+}
+.account-session {
+  padding-top: var(--space-lg);
+  margin-top: var(--space-lg);
+  border-top: var(--rule-width) solid var(--color-rule);
+}
+.account-session h2 {
+  font-size: var(--text-section);
+  margin-bottom: var(--space-xs);
+}
+.account-session p {
+  color: var(--color-muted);
+  font-size: var(--text-body);
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+}
+.account-card .settings-card > p {
+  color: var(--color-muted);
+}
+.account-session > .button {
+  width: 100%;
+}
+.family-card {
+  max-width: 800px;
+}
+.family-card p {
+  color: var(--color-muted);
+  font-size: var(--text-body);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.family-card h2 {
+  font-size: var(--text-section);
+}
+@media (max-width: 639px) {
+  .family-card .button {
+    width: 100%;
+  }
+}
+@media (min-width: 640px) {
+  .account-session > .button {
+    width: auto;
+  }
+  .auth-card {
+    padding: var(--space-xl);
+  }
+}
+.auth-card > .brand {
+  font-size: 36px;
+}
+.auth-card p {
+  overflow-wrap: anywhere;
+}
+.auth-card .settings-actions {
+  margin-top: var(--space-lg);
+}
+@media (max-width: 767px) {
+  .auth-page {
+    padding: var(--space-lg) var(--space-md);
+  }
+  .auth-card {
+    padding: var(--space-lg);
+  }
+  .auth-card h1 {
+    font-size: 1.75rem;
+  }
+}

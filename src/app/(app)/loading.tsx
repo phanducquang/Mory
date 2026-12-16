@@ -1,8 +1,4 @@
+import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 export default function Loading() {
-  return (
-    <div className="loading-state" role="status">
-      <span className="loading-orb" />
-      Đang mở cuốn sổ yêu thương…
-    </div>
-  );
+  return <LoadingSkeleton message="Đang mở cuốn sổ yêu thương…" />;
 }

@@ -92,7 +92,7 @@ export function PwaSupport() {
         type="button"
         onClick={waitingWorker ? update : install}
         disabled={isInstalling}
-        className="rounded-xl bg-[#7962AB] px-4 py-2 font-medium text-white disabled:opacity-50"
+        className="rounded-xl bg-[var(--color-accent)] px-4 py-2 font-medium text-white disabled:opacity-50"
       >
         {waitingWorker
           ? "Cập nhật Mory"

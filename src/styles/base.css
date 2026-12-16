@@ -1,0 +1,278 @@
+/* Hallmark · checked: 2026-12-16 · genre: editorial (inferred) · shape: app screen
+ * floor: 0 FAIL · fixed: 11 (7a, 10, 24b, 29, 34, 38iii, 39a, 48, 54, 67, F6) · structural: 3 printed (F4, F5, F7)
+ * earlier run: in-place audit 2026-10-24, pre-emit critique P4 H4 E4 S5 R5 V4
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · dismissed F4 · the matched selectors are tinted icon tiles, quick-action cards and the outline secondary button; each page keeps one filled primary action */
+/* Hallmark · dismissed F5 · the tinted icon tiles are the existing Mory stat and milestone markers; a polish keeps the composition */
+/* Hallmark · dismissed F7 · cards share one container recipe on purpose in this app screen; varying them is a layout change outside a polish */
+/* Base: element defaults, typography, focus, buttons, links and shared utilities. */
+:root {
+  --background: var(--color-paper);
+  --surface: var(--color-surface);
+  --foreground: var(--color-ink);
+  --primary: var(--color-accent);
+  --primary-dark: var(--color-accent-strong);
+  --lavender: var(--color-surface-soft);
+  --muted: var(--color-muted);
+  --line: var(--color-rule);
+  --rose: var(--color-rose-soft);
+  --sage: var(--color-sage-soft);
+  --peach: var(--color-peach-soft);
+  --radius: var(--radius-card);
+  --shadow: var(--shadow-card);
+}
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  scroll-padding-block: 6rem;
+}
+body {
+  overflow-x: clip;
+  background: var(--background);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  color: var(--color-ink);
+}
+button {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+  border: 0;
+  color: inherit;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+input,
+textarea,
+select {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  color: inherit;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+svg {
+  flex-shrink: 0;
+}
+.button {
+  transition: background 0.18s,
+    color 0.18s,
+    box-shadow 0.18s,
+    transform 0.18s;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 500;
+  line-height: 1.5;
+  min-height: var(--control-height);
+  font-size: var(--text-label);
+  white-space: normal;
+  text-align: center;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-control);
+  gap: var(--space-xs);
+  box-shadow: none;
+}
+.app-shell {
+  min-height: 100dvh;
+}
+.icon-button {
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  position: relative;
+  min-width: var(--control-height);
+  min-height: var(--control-height);
+  color: var(--color-muted);
+}
+.icon-button:hover {
+  background: var(--lavender);
+}
+.icon-button i {
+  height: 4px;
+  width: 4px;
+  background: var(--color-neutral-soft);
+  border: 1px solid var(--color-surface);
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  right: 7px;
+}
+.button-primary:hover {
+  background: var(--primary-dark);
+  box-shadow: 0 5px 12px color-mix(in oklch, var(--color-accent) 13%, transparent);
+}
+.button-secondary {
+  border: 1px solid var(--color-rule-soft);
+  color: var(--color-accent-strong);
+  border-color: var(--color-control);
+  background: var(--color-surface);
+}
+.button-secondary:hover {
+  background: var(--color-surface-soft);
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) 0;
+  min-height: var(--control-height);
+  white-space: normal;
+}
+.text-link:hover {
+  color: var(--primary-dark);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.app-shell h1,
+.app-shell h2,
+.app-shell h3 {
+  color: var(--color-ink);
+}
+.app-shell p,
+.app-shell small,
+.app-shell label,
+.app-shell legend {
+  color: var(--color-muted);
+}
+.app-shell .text-link {
+  color: var(--color-accent-strong);
+  font-size: var(--text-small);
+}
+.button-primary {
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  border: 1px solid transparent;
+}
+.button-danger {
+  color: var(--color-danger);
+  background-color: var(--color-danger-surface);
+}
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+  background-color: var(--color-rule-soft);
+  border-color: var(--color-rule);
+  color: var(--color-muted);
+  box-shadow: none;
+}
+.button[aria-busy="true"],
+button[aria-busy="true"] {
+  cursor: progress;
+}
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.button:disabled {
+  cursor: not-allowed;
+}
+summary:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .button-primary:hover {
+    background: var(--color-accent-strong);
+    color: var(--color-accent-ink);
+  }
+}
+.skip-link {
+  position: fixed;
+  top: var(--space-md);
+  left: var(--space-md);
+  z-index: 200;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-control);
+  background: var(--color-ink);
+  color: var(--color-surface);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+input[type="file"] {
+  max-width: 100%;
+  min-height: var(--control-height);
+}
+input[type="file"]::file-selector-button {
+  min-height: var(--control-height);
+  margin-right: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-accent-strong);
+  font: inherit;
+  cursor: pointer;
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  :root {
+    --rail-width: 13rem;
+  }
+}
+@media (max-width: 767px) {
+  html {
+    scroll-padding-block: 6rem 8rem;
+  }
+}

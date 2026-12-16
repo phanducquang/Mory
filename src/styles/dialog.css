@@ -1,0 +1,183 @@
+/* Hallmark stamp: see src/styles/base.css. */
+/* Dialogs, toast and error banner. */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: color-mix(in oklch, var(--color-ink) 30%, transparent);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+}
+.modal-panel {
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100dvh - 48px);
+  box-shadow: 0 20px 90px color-mix(in oklch, var(--color-ink) 16%, transparent);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: appear 0.16s ease-out;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
+}
+.modal-wide {
+  max-width: 620px;
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-rose-soft);
+  padding: var(--space-md) var(--space-lg);
+  gap: var(--space-sm);
+}
+.modal-close {
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-width: var(--control-height);
+  min-height: var(--control-height);
+  color: var(--color-muted);
+  background: var(--color-surface-soft);
+}
+.modal-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-lg);
+  scroll-padding-block: var(--space-lg);
+}
+.modal-body > p {
+  font-size: var(--text-body);
+  color: var(--color-muted);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.error-banner {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid var(--color-rule);
+  border-radius: 10px;
+  padding: var(--space-md) 20px;
+  font-size: 12px;
+  z-index: 200;
+  max-width: min(30rem, calc(100% - 2rem));
+  line-height: 1.7;
+  color: var(--color-danger);
+  background: var(--color-danger-surface);
+  overflow-wrap: anywhere;
+}
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 11px;
+  z-index: 150;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  color: var(--color-muted);
+  background: var(--color-surface);
+  max-width: min(30rem, calc(100% - 2rem));
+  padding: var(--space-sm) var(--space-md);
+  gap: var(--space-sm);
+  box-shadow: var(--shadow-popover);
+}
+.toast > span {
+  display: grid;
+  place-items: center;
+  background: var(--color-sage-soft);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--color-success);
+}
+.toast-message {
+  font-size: var(--text-small);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.toast-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  margin-left: var(--space-2xs);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  min-width: var(--control-height);
+  min-height: var(--control-height);
+}
+.toast-close:hover {
+  background: var(--lavender);
+}
+@media (max-width: 767px) {
+  .toast,
+  .error-banner {
+    font-size: var(--text-caption);
+    width: max-content;
+    bottom: calc(100px + env(safe-area-inset-bottom));
+    right: var(--space-md);
+    left: auto;
+    transform: none;
+  }
+}
+@media (max-width: 639px) {
+  .modal-overlay {
+    align-items: flex-end;
+    background: color-mix(in oklch, var(--color-ink) 37%, transparent);
+  }
+  .modal-panel {
+    border-bottom: 0;
+  }
+}
+.error-banner {
+  font-size: var(--text-label);
+}
+.modal-title {
+  font-size: var(--text-section);
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+@media (max-width: 767px) {
+  .modal-overlay {
+    padding: var(--space-sm);
+    padding-top: max(var(--space-sm), env(safe-area-inset-top));
+    padding-bottom: max(var(--space-sm), env(safe-area-inset-bottom));
+  }
+  .modal-panel {
+    max-height: calc(100dvh - max(12px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom)));
+  }
+  .modal-header {
+    padding: var(--space-sm) var(--space-md);
+  }
+  .modal-body {
+    padding: var(--space-lg) var(--space-md);
+  }
+}
+.modal-panel.photo-viewer {
+  max-width: 1240px;
+  width: 100%;
+  height: calc(100dvh - 32px);
+  max-height: calc(100dvh - 32px);
+}
+@media (max-width: 767px) {
+  .modal-panel.photo-viewer {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+}

@@ -1,0 +1,104 @@
+/* Hallmark stamp: see src/styles/base.css. */
+/* Empty, loading and skeleton states. */
+.empty-state {
+  text-align: center;
+  border: 1px dashed var(--color-rule);
+  border-radius: 15px;
+  color: var(--color-muted);
+  margin: var(--space-xs) 0;
+  padding: var(--space-2xl) var(--space-lg);
+}
+.empty-state > svg {
+  margin: 0 auto var(--space-md);
+}
+.empty-state h3 {
+  font-size: var(--text-section);
+}
+.empty-state h2 {
+  font-size: 18px;
+}
+.empty-state h1 {
+  color: var(--color-ink);
+}
+.empty-state p {
+  color: var(--color-muted);
+  margin: var(--space-xs) 0 20px;
+  font-size: var(--text-body);
+  line-height: 1.8;
+  max-width: 55ch;
+  margin-inline: auto;
+}
+.loading-state {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  font-size: var(--text-body);
+  color: var(--color-muted);
+}
+.loading-skeleton {
+  display: grid;
+  align-content: start;
+  justify-content: stretch;
+  gap: var(--space-lg);
+  min-height: 60vh;
+  padding-block: var(--space-md);
+}
+.loading-caption {
+  margin: 0;
+  font-size: var(--text-label);
+  color: var(--color-muted);
+}
+.skeleton-heading,
+.skeleton-detail {
+  display: grid;
+  gap: var(--space-sm);
+}
+.skeleton-card {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: var(--rule-width) solid var(--color-rule-soft);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-md);
+}
+.skeleton-line {
+  display: block;
+  border-radius: var(--radius-control);
+  background: var(--color-surface-soft);
+  animation: skeleton-pulse 1.6s var(--ease-in-out) infinite;
+  height: 0.875rem;
+  width: min(100%, 32rem);
+}
+.skeleton-block {
+  display: block;
+  border-radius: var(--radius-control);
+  background: var(--color-surface-soft);
+  animation: skeleton-pulse 1.6s var(--ease-in-out) infinite;
+}
+.skeleton-line.is-title {
+  height: 1.75rem;
+  width: min(100%, 22rem);
+}
+.skeleton-line.is-short {
+  width: 40%;
+}
+.skeleton-block.is-media {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+}
+.skeleton-detail .skeleton-block.is-media {
+  aspect-ratio: 16 / 9;
+  max-height: 28rem;
+}
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
