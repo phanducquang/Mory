@@ -1,5 +1,5 @@
 /* Hallmark · checked: 2026-12-16 · genre: editorial (inferred) · shape: app screen
- * floor: 0 FAIL · fixed: 10 (7a, 10, 29, 34, 38iii, 39a, 48, 54, 67, F6) · structural: 4 printed (24b, F4, F5, F7)
+ * floor: 0 FAIL · fixed: 11 (7a, 10, 24b, 29, 34, 38iii, 39a, 48, 54, 67, F6) · structural: 3 printed (F4, F5, F7)
  * earlier run: in-place audit 2026-10-24, pre-emit critique P4 H4 E4 S5 R5 V4
  * built: the project · redesign: polish · v2.0.0 */
 /* Hallmark · dismissed F4 · the matched selectors are tinted icon tiles, quick-action cards and the outline secondary button; each page keeps one filled primary action */
@@ -142,8 +142,8 @@ svg {
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 0;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) 0;
   min-height: var(--control-height);
   white-space: normal;
 }

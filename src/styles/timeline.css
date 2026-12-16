@@ -11,10 +11,10 @@
 .timeline-search {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-xs);
   background: var(--color-surface);
   border: 1px solid var(--line);
-  padding: 8px 12px;
+  padding: var(--space-xs) var(--space-sm);
   color: var(--color-muted);
   border-color: var(--color-control);
   flex: 1 1 200px;
@@ -38,7 +38,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 16px;
+  padding-bottom: var(--space-md);
   margin-bottom: 28px;
   flex-wrap: wrap;
   font-size: var(--text-small);
@@ -51,14 +51,14 @@
   gap: var(--space-sm);
 }
 .timeline-group {
-  margin: 0 0 35px;
+  margin: 0 0 36px;
   max-width: 850px;
 }
 .timeline-group > h2 {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 22px;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
   font-size: var(--text-section);
 }
 .timeline-group > h2::before {
@@ -70,13 +70,13 @@
   background: var(--color-neutral-soft);
 }
 .timeline-list {
-  margin-left: 3px;
+  margin-left: var(--space-2xs);
   border-left: 1px solid var(--color-rule-soft);
-  padding-left: 27px;
+  padding-left: 28px;
 }
 .timeline-entry {
   position: relative;
-  margin-bottom: 25px;
+  margin-bottom: var(--space-lg);
 }
 .timeline-node {
   position: absolute;
@@ -93,8 +93,8 @@
 .timeline-entry-date {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
   font-size: var(--text-caption);
 }
 .timeline-entry-content {
@@ -107,7 +107,7 @@
   margin-bottom: 1px;
 }
 .timeline-entry-content h3 {
-  margin: 1px 0 8px;
+  margin: 1px 0 var(--space-xs);
   font-size: 1.125rem;
   line-height: 1.5;
 }
@@ -118,8 +118,8 @@
 }
 .timeline-photos {
   display: flex;
-  gap: 10px;
-  margin: 17px 0 12px;
+  gap: var(--space-xs);
+  margin: var(--space-md) 0 var(--space-sm);
   overflow: hidden;
 }
 .timeline-photos img {
@@ -133,13 +133,14 @@
   object-position: 50% 40%;
 }
 .timeline-entry-content > .text-link {
-  margin-top: 14px;
+  margin-top: var(--space-md);
 }
-@media (max-width: 1050px) {
+@media (max-width: 1199px) {
   .timeline-toolbar {
     flex-direction: column;
   }
   .timeline-search {
+    flex-basis: auto;
     width: 100%;
   }
   .timeline-photos img:only-child {
@@ -151,9 +152,9 @@
     height: 240px;
   }
 }
-@media (max-width: 520px) {
+@media (max-width: 639px) {
   .timeline-search {
-    padding: 11px 12px;
+    padding: var(--space-sm) var(--space-sm);
   }
   .timeline-options {
     align-items: flex-start;
@@ -175,8 +176,8 @@
 }
 .suggestion-entry .section-heading {
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
 }
 .app-shell .timeline-options,
 .app-shell .timeline-entry-date {

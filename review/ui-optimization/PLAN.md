@@ -20,8 +20,8 @@ Refactor trước, thay đổi hình ảnh sau, để có "oracle" so sánh: bư
 
 ### 1. Refactor CSS — không đổi hình ảnh
 - [x] Xóa rule chết (selector không còn được dùng trong source/test).
-- [ ] Gộp từng khối `ui-review.css` vào rule gốc, tách `globals.css` thành file theo khu vực trong `src/styles/` (base, shell, home, timeline, event, forms, dialog, profile, settings, auth, gallery, states), import theo thứ tự cũ. Bỏ `ui-review.css`. **Hoãn** (xem README, mục Điều chỉnh): thay bằng cắt tỉa khai báo chết có kiểm chứng, `globals.css` giảm một nửa.
-- [x] Bỏ `!important` khi đã hết tranh chấp cascade (13 → 10; 3 còn lại thuộc reduced motion).
+- [x] Gộp từng khối `ui-review.css` vào rule gốc, tách `globals.css` thành file theo khu vực trong `src/styles/`, import theo thứ tự cascade. Bỏ `ui-review.css`. (Làm ở lượt 2; gallery nằm trong `events.css`, thêm `components.css`; xem README mục 7.)
+- [x] Bỏ `!important` khi đã hết tranh chấp cascade (13 → 3, chỉ còn reset reduced motion).
 - [x] Oracle: diff computed style = 0 (hoặc khác biệt được giải thích).
 
 ### 2. Tách `views.tsx` — không đổi hành vi
@@ -37,7 +37,7 @@ Refactor trước, thay đổi hình ảnh sau, để có "oracle" so sánh: bư
 - [x] Heading một màu (bỏ span tô màu trong heading).
 - [x] Disabled: thêm tín hiệu ngoài opacity (con trỏ, viền/nền), `cursor: not-allowed` thay `wait`.
 - [x] Notification panel không dùng `100vw`; topbar nền đặc thay kính mờ.
-- [ ] Khoảng cách về thang 4px qua `--space-*`; breakpoint gom về 3 mốc. **Không làm** ở mức polish (đổi bố cục); 102 vị trí ghi nhận dạng NOTE 24b.
+- [x] Khoảng cách về thang 4px qua `--space-*`; breakpoint gom về 3 mốc (640, 768, 1200). (Làm ở lượt 2; xem README mục 8.)
 - [x] Stamp Hallmark (check stamp) ở đầu CSS.
 
 ### 5. Trạng thái tải

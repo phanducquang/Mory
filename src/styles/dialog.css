@@ -9,7 +9,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: var(--space-lg);
 }
 .modal-panel {
   width: 100%;
@@ -63,7 +63,7 @@
   transform: translateX(-50%);
   border: 1px solid var(--color-rule);
   border-radius: 10px;
-  padding: 14px 20px;
+  padding: var(--space-md) 20px;
   font-size: 12px;
   z-index: 200;
   max-width: min(30rem, calc(100% - 2rem));
@@ -112,7 +112,7 @@
   flex-shrink: 0;
   width: 32px;
   height: 32px;
-  margin-left: 4px;
+  margin-left: var(--space-2xs);
   border-radius: 6px;
   background: transparent;
   color: inherit;
@@ -133,7 +133,7 @@
     transform: none;
   }
 }
-@media (max-width: 520px) {
+@media (max-width: 639px) {
   .modal-overlay {
     align-items: flex-end;
     background: color-mix(in oklch, var(--color-ink) 37%, transparent);

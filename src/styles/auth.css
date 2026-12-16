@@ -24,12 +24,12 @@
   letter-spacing: -0.04em;
 }
 .auth-card > p {
-  margin-bottom: 24px;
+  margin-bottom: var(--space-lg);
   color: var(--color-muted);
   line-height: 1.7;
 }
 .auth-card .form-stack {
-  margin: 24px 0;
+  margin: var(--space-lg) 0;
   gap: var(--space-md);
 }
 .auth-card a:not(.brand):not(.button) {
