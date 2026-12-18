@@ -218,10 +218,6 @@
     min-height: var(--control-height);
     gap: var(--space-xs);
   }
-  .section-heading {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
 .page-heading > div {
   min-width: 0;
@@ -234,7 +230,11 @@
 .section-heading h3 {
   font-size: var(--text-label);
 }
+/* The text block takes the free space and shrinks first, so a trailing
+   link or button stays on the heading's row and wraps only when the
+   row is truly too narrow (see the 767px block). */
 .section-heading > div {
+  flex: 1 1 0;
   min-width: 0;
 }
 .memory-card:nth-child(3) {
