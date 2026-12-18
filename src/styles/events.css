@@ -41,11 +41,7 @@
 .media-manager {
   margin-block: var(--space-lg);
 }
-.media-manager input[type="file"] {
-  max-width: 100%;
-  margin-block: var(--space-xs);
-}
-.media-remove-list {
+.media-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs);

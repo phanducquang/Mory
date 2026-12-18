@@ -69,6 +69,26 @@ test("upload, reload, edit and delete an event image through the authenticated U
   expect((await pool.query('SELECT count(*)::int AS n FROM "MediaAsset" WHERE "eventId"=$1 AND "status"=\'READY\'', [id])).rows[0].n).toBe(0);
 });
 
+test("several event photos picked at once upload together within the 12-photo limit", async ({ page }) => {
+  await signup(page, "Bé nhiều ảnh E2E"); await createEvent(page);
+  const input = page.getByLabel("Thêm ảnh", { exact: true });
+  await expect(input).toHaveAttribute("multiple", "");
+  await expect(input).toHaveAttribute("accept", "image/*");
+  await expect(input).not.toHaveAttribute("capture");
+  const photos = async (count: number) => Promise.all(Array.from({ length: count }, async (_, i) => ({ ...(await picture()), name: `photo-${i}.png` })));
+  const uploads: string[] = [];
+  page.on("request", (r) => { if (r.method() === "POST" && r.url().includes("/api/media/")) uploads.push(r.url()); });
+  await input.setInputFiles(await photos(2));
+  await expect(page.getByText("Đã lưu 2 ảnh riêng tư cho gia đình.", { exact: true })).toBeVisible();
+  await expect(page.locator(".detail-photos img")).toHaveCount(2);
+  await expect(input).toHaveValue("");
+  expect(uploads).toHaveLength(2);
+  await input.setInputFiles(await photos(11));
+  await expect(page.getByRole("alert")).toContainText("chỉ còn thêm được 10 ảnh");
+  expect(uploads).toHaveLength(2);
+  await expect(page.locator(".detail-photos img")).toHaveCount(2);
+});
+
 test("avatar replacement persists; another family and a viewer cannot mutate private images", async ({ page, browser }) => {
   const a = await signup(page, "Bé avatar"); await page.goto("/children");
   await page.getByLabel("Thêm ảnh", { exact: true }).setInputFiles(await picture());

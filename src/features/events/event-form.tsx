@@ -8,6 +8,7 @@ import { Bell, ImagePlus, LoaderCircle, X } from "lucide-react";
 import { isDateOnly, todayVN } from "@/lib/dates";
 import { eventSchema as sharedEventSchema } from "@/lib/validation";
 import type { Event } from "@/types/domain";
+import { PhotoPickerInput } from "@/components/ui/photo-picker-input";
 
 const eventSchema = sharedEventSchema
   .pick({ title: true, date: true, type: true, description: true })
@@ -291,24 +292,18 @@ export function EventForm({
                 ? "Đã chọn đủ 3 ảnh"
                 : "Chọn ảnh kỷ niệm"}
           </span>
-          <input
+          <PhotoPickerInput
             id={`${formId}-images`}
-            type="file"
             multiple
-            accept="image/*"
             disabled={uploading || images.length >= 3}
             aria-describedby={`${formId}-images-help${uploadError ? ` ${formId}-images-error` : ""}`}
             aria-invalid={!!uploadError}
-            onChange={async (changeEvent) => {
-              const input = changeEvent.currentTarget;
-              const files = Array.from(input.files ?? []);
-              if (!files.length) return;
+            onFilesSelected={async (files) => {
               setUploadError("");
               if (images.length + files.length > 3) {
                 setUploadError(
                   "Mỗi sự kiện có tối đa 3 ảnh. Bạn hãy chọn ít ảnh hơn.",
                 );
-                input.value = "";
                 return;
               }
               setUploading(true);
@@ -325,7 +320,6 @@ export function EventForm({
                 );
               } finally {
                 setUploading(false);
-                input.value = "";
               }
             }}
           />

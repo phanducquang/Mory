@@ -7,6 +7,7 @@ import { z } from "zod";
 import { Baby, Camera, Heart, LoaderCircle, X } from "lucide-react";
 import { isDateOnly, todayVN } from "@/lib/dates";
 import type { Child } from "@/types/domain";
+import { PhotoPickerInput } from "@/components/ui/photo-picker-input";
 
 const childSchema = z
   .object({
@@ -384,17 +385,12 @@ export function ChildForm({
                       ? "Đổi ảnh của bé"
                       : "Chọn ảnh của bé"}
                 </span>
-                <input
+                <PhotoPickerInput
                   id={`${formId}-avatar`}
-                  type="file"
-                  accept="image/*"
                   disabled={uploading}
                   aria-describedby={`${formId}-avatar-help${uploadError ? ` ${formId}-avatar-error` : ""}`}
                   aria-invalid={!!uploadError}
-                  onChange={async (changeEvent) => {
-                    const input = changeEvent.currentTarget;
-                    const file = input.files?.[0];
-                    if (!file) return;
+                  onFilesSelected={async ([file]) => {
                     setUploadError("");
                     setUploading(true);
                     try {
@@ -407,7 +403,6 @@ export function ChildForm({
                       );
                     } finally {
                       setUploading(false);
-                      input.value = "";
                     }
                   }}
                 />
