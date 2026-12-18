@@ -8,6 +8,26 @@
 - Vì trình chọn có thể hiển thị thêm định dạng, client báo rõ khi chọn loại chưa hỗ trợ, gồm hướng dẫn chuyển HEIC/HEIF sang JPEG. File không có MIME vẫn đi qua kiểm tra server như trước; không suy đoán định dạng từ đuôi tên file.
 - Input được reset sau chọn để chọn lại cùng file, giữ nguyên ảnh đã có khi hủy hoặc chọn file không hợp lệ.
 
+### Cập nhật 18/12/2026: dùng chung `PhotoPickerInput`
+
+- Cả ba nơi chọn ảnh đều dùng chung [`src/components/ui/photo-picker-input.tsx`](../src/components/ui/photo-picker-input.tsx):
+  - ảnh kỷ niệm ở demo;
+  - ảnh của bé trong form hồ sơ;
+  - `AccountMediaManager` của tài khoản thật.
+- Component luôn đặt `accept="image/*"` và không bao giờ đặt `capture`. Cấu hình này khiến Chrome trên Android mở Android Photo Picker của hệ điều hành (ảnh trên máy và Google Photos), còn iOS mở Thư viện ảnh. Không cần OAuth hay SDK Google Photos.
+- Không liệt kê MIME cụ thể trong `accept`, vì một số bản Android sẽ mở trình quản lý tệp thay cho photo picker. Định dạng được kiểm tra sau khi chọn.
+- Component xóa giá trị của input ngay khi có thay đổi, và không gọi callback khi người dùng hủy picker.
+- Input nằm chồng lên nút với `opacity: 0`, không dùng `display: none`. Người dùng chạm thẳng vào input, nên không cần gọi `click()` bằng JavaScript, và iOS mở picker ổn định hơn.
+- Ảnh kỷ niệm ở tài khoản thật giờ chọn được nhiều ảnh trong một lần:
+  - Ảnh được tải lên lần lượt, trong giới hạn số chỗ còn lại của 12 ảnh.
+  - Nếu chọn quá số chỗ còn lại thì không gửi ảnh nào.
+  - Nếu lỗi giữa chừng, các ảnh đã lưu vẫn được giữ và thông báo cho biết đã lưu bao nhiêu ảnh.
+- Ảnh đại diện ở tài khoản thật dùng nút "Thêm ảnh" / "Thay ảnh đại diện" giống ảnh kỷ niệm, thay cho ô chọn file mặc định của trình duyệt.
+- Kiểm thử:
+  - Có unit test cho component.
+  - Có bước chọn nhiều ảnh trong `tests/account-e2e/media.spec.ts`. Bộ test này chưa chạy được ở phiên 18/12/2026 vì máy không tải được image MinIO.
+  - `mobile-photo-input` đạt trên Chromium desktop, Chromium Android mô phỏng và WebKit iPhone mô phỏng.
+
 ## Kiểm chứng
 
 - TypeScript, ESLint cho các file thay đổi, 122 unit test và production build: đạt.
